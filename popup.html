@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Download Manager</title>
+        <link rel="stylesheet" href="styles.css" />
+    </head>
+    <body>
+        <div class="container">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-top">
+                    <h1 class="logo">
+                        <svg
+                            class="logo-icon"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                        >
+                            <path
+                                d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"
+                            ></path>
+                            <polyline points="7 10 12 15 17 10"></polyline>
+                            <line x1="12" y1="15" x2="12" y2="3"></line>
+                        </svg>
+                        Download Manager
+                    </h1>
+                    <div class="header-actions">
+                        <button
+                            class="icon-btn"
+                            id="themeToggle"
+                            title="Toggle theme"
+                        >
+                            <svg
+                                class="icon"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                            >
+                                <path
+                                    d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+                                ></path>
+                            </svg>
+                        </button>
+                        <button
+                            class="icon-btn"
+                            id="settingsBtn"
+                            title="Settings"
+                        >
+                            <svg
+                                class="icon"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                            >
+                                <circle cx="12" cy="12" r="3"></circle>
+                                <path
+                                    d="M12 1v6m0 6v6m5.196-15.196l-4.242 4.242m-2.828 2.828l-4.242 4.242m15.196.196l-4.242-4.242m-2.828-2.828l-4.242-4.242"
+                                ></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Search Bar -->
+                <div class="search-container">
+                    <svg
+                        class="search-icon"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                    >
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <path d="m21 21-4.35-4.35"></path>
+                    </svg>
+                    <input
+                        type="text"
+                        class="search-input"
+                        id="searchInput"
+                        placeholder="Search downloads..."
+                    />
+                    <button
+                        class="clear-search"
+                        id="clearSearch"
+                        style="display: none"
+                    >
+                        <svg
+                            class="icon-small"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                        >
+                            <line x1="18" y1="6" x2="6" y2="18"></line>
+                            <line x1="6" y1="6" x2="18" y2="18"></line>
+                        </svg>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Filter Tabs -->
+            <nav class="filter-tabs">
+                <button class="tab-btn active" data-filter="all">
+                    <span class="tab-label">All</span>
+                    <span class="tab-count" id="countAll">0</span>
+                </button>
+                <button class="tab-btn" data-filter="in_progress">
+                    <span class="tab-label">In Progress</span>
+                    <span class="tab-count" id="countProgress">0</span>
+                </button>
+                <button class="tab-btn" data-filter="completed">
+                    <span class="tab-label">Completed</span>
+                    <span class="tab-count" id="countCompleted">0</span>
+                </button>
+                <button class="tab-btn" data-filter="failed">
+                    <span class="tab-label">Failed</span>
+                    <span class="tab-count" id="countFailed">0</span>
+                </button>
+            </nav>
+
+            <!-- Toolbar -->
+            <div class="toolbar">
+                <div class="toolbar-left">
+                    <!-- Sort Dropdown -->
+                    <div class="dropdown">
+                        <button class="dropdown-btn" id="sortBtn">
+                            <svg
+                                class="icon-small"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                            >
+                                <line x1="4" y1="21" x2="4" y2="14"></line>
+                                <line x1="4" y1="10" x2="4" y2="3"></line>
+                                <line x1="12" y1="21" x2="12" y2="12"></line>
+                                <line x1="12" y1="8" x2="12" y2="3"></line>
+                                <line x1="20" y1="21" x2="20" y2="16"></line>
+                                <line x1="20" y1="12" x2="20" y2="3"></line>
+                            </svg>
+                            Sort: <span id="currentSort">Date (Newest)</span>
+                        </button>
+                        <div class="dropdown-menu" id="sortMenu">
+                            <button class="dropdown-item" data-sort="date-desc">
+                                Date (Newest)
+                            </button>
+                            <button class="dropdown-item" data-sort="date-asc">
+                                Date (Oldest)
+                            </button>
+                            <button class="dropdown-item" data-sort="name-asc">
+                                Name (A-Z)
+                            </button>
+                            <button class="dropdown-item" data-sort="name-desc">
+                                Name (Z-A)
+                            </button>
+                            <button class="dropdown-item" data-sort="size-desc">
+                                Size (Largest)
+                            </button>
+                            <button class="dropdown-item" data-sort="size-asc">
+                                Size (Smallest)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- File Type Filter -->
+                    <div class="dropdown">
+                        <button class="dropdown-btn" id="fileTypeBtn">
+                            <svg
+                                class="icon-small"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                            >
+                                <path
+                                    d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"
+                                ></path>
+                                <polyline points="13 2 13 9 20 9"></polyline>
+                            </svg>
+                            <span id="currentFileType">All Types</span>
+                        </button>
+                        <div class="dropdown-menu" id="fileTypeMenu">
+                            <button class="dropdown-item" data-type="all">
+                                All Types
+                            </button>
+                            <button class="dropdown-item" data-type="documents">
+                                Documents
+                            </button>
+                            <button class="dropdown-item" data-type="images">
+                                Images
+                            </button>
+                            <button class="dropdown-item" data-type="videos">
+                                Videos
+                            </button>
+                            <button class="dropdown-item" data-type="audio">
+                                Audio
+                            </button>
+                            <button class="dropdown-item" data-type="archives">
+                                Archives
+                            </button>
+                            <button class="dropdown-item" data-type="other">
+                                Other
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="toolbar-right">
+                    <button class="btn-secondary" id="selectAllBtn">
+                        <svg
+                            class="icon-small"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                        >
+                            <polyline points="9 11 12 14 22 4"></polyline>
+                            <path
+                                d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"
+                            ></path>
+                        </svg>
+                        Select All
+                    </button>
+                    <button class="btn-danger" id="clearCompletedBtn">
+                        <svg
+                            class="icon-small"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                        >
+                            <polyline points="3 6 5 6 21 6"></polyline>
+                            <path
+                                d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
+                            ></path>
+                        </svg>
+                        Clear Completed
+                    </button>
+                </div>
+            </div>
+
+            <!-- Batch Actions Bar (Hidden by default) -->
+            <div class="batch-actions" id="batchActions" style="display: none">
+                <div class="batch-info">
+                    <span id="selectedCount">0</span> items selected
+                </div>
+                <div class="batch-buttons">
+                    <button class="btn-batch" id="batchPauseBtn">
+                        <svg
+                            class="icon-small"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                        >
+                            <rect x="6" y="4" width="4" height="16"></rect>
+                            <rect x="14" y="4" width="4" height="16"></rect>
+                        </svg>
+                        Pause
+                    </button>
+                    <button class="btn-batch" id="batchResumeBtn">
+                        <svg
+                            class="icon-small"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                        >
+                            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                        </svg>
+                        Resume
+                    </button>
+                    <button class="btn-batch" id="batchCancelBtn">
+                        <svg
+                            class="icon-small"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                        >
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="15" y1="9" x2="9" y2="15"></line>
+                            <line x1="9" y1="9" x2="15" y2="15"></line>
+                        </svg>
+                        Cancel
+                    </button>
+                    <button class="btn-batch btn-danger" id="batchDeleteBtn">
+                        <svg
+                            class="icon-small"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                        >
+                            <polyline points="3 6 5 6 21 6"></polyline>
+                            <path
+                                d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
+                            ></path>
+                        </svg>
+                        Delete
+                    </button>
+                </div>
+            </div>
+
+            <!-- Downloads List -->
+            <main class="downloads-container" id="downloadsContainer">
+                <!-- Empty State -->
+                <div class="empty-state" id="emptyState">
+                    <svg
+                        class="empty-icon"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                    >
+                        <path
+                            d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"
+                        ></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    <h3 class="empty-title">No downloads yet</h3>
+                    <p class="empty-description">
+                        Your downloads will appear here
+                    </p>
+                </div>
+
+                <!-- Download Items will be dynamically inserted here -->
+            </main>
+        </div>
+
+        <!-- Notification Toast -->
+        <div class="notification-container" id="notificationContainer"></div>
+
+        <script src="popup.js"></script>
+    </body>
+</html>
